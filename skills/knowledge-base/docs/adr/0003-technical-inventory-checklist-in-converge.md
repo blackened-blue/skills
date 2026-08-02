@@ -1,0 +1,7 @@
+# The Technical Inventory Checklist is a mandatory part of Converge Until Complete
+
+Every high-value inventory in a real deployment (endpoints, handlers, validators, column-level DDL, seed data, infra usage, operator identity) was produced only after the user issued repeated manual "deep dive into X" commands — evidence that "converge until nothing further is derivable" was being interpreted shallowly. We decided Converge is not complete for a code-scope KB until seven standard sweeps are done or explicitly opted out in `config.md`: ① API surface, ② internal use-cases (handlers/jobs), ③ validation/business rules, ④ column-level data dictionary, ⑤ business-meaningful seed data, ⑥ per-technology infrastructure usage (queue/cache/storage/secrets/logging), ⑦ organizational identity — which in that deployment surfaced only by accident, found in email seed data two days into the capture because nothing in the process had thought to ask who operates the system. The Depth Contract question at bootstrap presents the checklist with per-item opt-out.
+
+## Consequences
+
+Initial builds get significantly more expensive (that cost was previously paid anyway — just spread across manual user commands, which the usage log counts as process failures). Checkpoint reports and handovers already support spreading the work across sessions. The alternative — offering the checklist as a post-converge menu — was rejected because it reinstates the user as the loop controller, which the Converge contract exists to prevent.
